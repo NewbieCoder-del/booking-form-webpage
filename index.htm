@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Experience</title>
+
+  <!-- using quicksand font from google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- linked my css file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- left side part with image and text -->
+  <div class="left-decor">
+    <!-- image is added through css, so no need here -->
+    <h2>Relax. Rejuvenate. Reconnect.</h2>
+  </div>
+
+  <!-- main area on the right side -->
+  <main>
+    <header>
+      <h1>Book Your Experience</h1>
+    </header>
+
+    <!-- booking form starts here -->
+    <form class="booking-form">
+
+      <!-- for full name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <!-- for email address -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required />
+      </div>
+
+      <!-- for phone number -->
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" pattern="[0-9]{10}" required />
+      </div>
+
+      <!-- date and time inputs -->
+      <div class="form-inline">
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+        <div class="form-group">
+          <label for="time">Time</label>
+          <input type="time" id="time" name="time" required />
+        </div>
+      </div>
+
+      <!-- selecting which service -->
+      <div class="form-group">
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option value="spa">Spa</option>
+          <option value="massage">Massage</option>
+          <option value="facial">Facial</option>
+        </select>
+      </div>
+
+      <!-- optional add-ons -->
+      <div class="form-group">
+        <label>Add-ons</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="addon" value="breakfast" /> Breakfast</label>
+          <label><input type="checkbox" name="addon" value="parking" /> Parking</label>
+          <label><input type="checkbox" name="addon" value="towels" /> Extra Towels</label>
+        </div>
+      </div>
+
+      <!-- choosing payment method -->
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="radio-group">
+          <label><input type="radio" name="payment" value="credit" required /> Credit Card</label>
+          <label><input type="radio" name="payment" value="paypal" /> PayPal</label>
+        </div>
+      </div>
+
+      <!-- card details section (kept visible) -->
+      <div class="form-group card-details">
+        <label>Card Details</label>
+        <input type="text" name="cardName" id="cardName" placeholder="Cardholder Name" required />
+        <input type="text" name="cardNumber" id="cardNumber" placeholder="Card Number" maxlength="16" required />
+        <div class="form-inline">
+          <input type="text" name="expiry" id="expiry" placeholder="MM/YY" maxlength="5" required />
+          <input type="text" name="cvv" id="cvv" placeholder="CVV" maxlength="3" required />
+        </div>
+      </div>
+
+      <!-- any extra notes or special requests -->
+      <div class="form-group">
+        <label for="requests">Special Requests</label>
+        <textarea id="requests" name="requests" rows="4" placeholder="Any special instructions..."></textarea>
+      </div>
+
+      <!-- upload id proof section -->
+      <div class="form-group">
+        <label for="idProof">Upload ID Proof</label>
+        <input type="file" id="idProof" name="idProof" accept=".jpg, .jpeg, .png, .pdf" required />
+      </div>
+
+      <!-- form buttons -->
+      <div class="button-group">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset">Reset</button>
+      </div>
+    </form>
+
+    <footer>
+      <p>© 2025 Experience Booking. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>

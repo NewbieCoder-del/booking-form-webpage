@@ -1,0 +1,259 @@
+/* just resetting everything so it doesn't mess up later */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* main page setup */
+body {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  background: #f2f7fb;
+  color: #333;
+  font-family: "Quicksand", sans-serif;
+  overflow-x: hidden;
+}
+
+/* left side part with image and some text on top */
+.left-decor {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top-right-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+  overflow: hidden;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* adding the background image here */
+.left-decor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("spa.jpg") no-repeat center center/cover;
+  filter: grayscale(30%) brightness(0.8);
+  z-index: 0;
+}
+
+/* little dark overlay so text is visible */
+.left-decor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* text that shows in the middle of the image */
+.left-decor h2 {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  text-align: center;
+  font-size: 2.2rem;
+  line-height: 1.5;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 1rem;
+  max-width: 80%;
+}
+
+/* right side where the actual form is */
+main {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  background-color: #f8fcff;
+}
+
+/* header title */
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  color: #1e5162;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* the main form box */
+.booking-form {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.booking-form:hover {
+  transform: translateY(-3px);
+}
+
+/* all form input groups */
+.form-group {
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* labels for inputs */
+label {
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: #2a4d5f;
+}
+
+/* input, dropdowns, textareas, etc. */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+select,
+textarea,
+input[type="file"] {
+  padding: 0.7rem;
+  border: 1px solid #cfdde6;
+  border-radius: 0.7rem;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+  font-family: "Quicksand", sans-serif;
+  background-color: #fff;
+}
+
+/* small glow effect when user clicks on input */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6cb4e4;
+  box-shadow: 0 0 6px rgba(108, 180, 228, 0.3);
+}
+
+/* date and time side by side */
+.form-inline {
+  display: flex;
+  gap: 1rem;
+}
+
+/* for checkboxes and radio buttons */
+.checkbox-group,
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: #2a4d5f;
+}
+
+/* credit card details area */
+.card-details {
+  margin-top: 1rem;
+  background: #f4faff;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #cfe8f6;
+}
+
+.card-details input {
+  margin-bottom: 0.7rem;
+}
+
+/* form buttons */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+/* buttons look */
+button {
+  flex: 1;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: "Quicksand", sans-serif;
+}
+
+/* submit button color */
+.btn-submit {
+  background-color: #6cb4e4;
+  color: white;
+}
+
+/* reset button color */
+.btn-reset {
+  background-color: #d3e8f5;
+  color: #1e5162;
+}
+
+/* small hover effect on buttons */
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* footer at bottom */
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* some responsive stuff for smaller screens */
+@media (max-width: 1200px) {
+  .left-decor h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* when screen is smaller, hide left side and make form fit */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+  }
+
+  .left-decor {
+    display: none;
+  }
+
+  main {
+    flex: none;
+    width: 100%;
+    padding: 2rem 1rem;
+  }
+
+  .booking-form {
+    width: 100%;
+  }
+
+  .form-inline {
+    flex-direction: column;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* end of css (finally lol) */
